@@ -12,7 +12,7 @@
 <body>
 	<!-- Navbar -->
 	<header class="topbar">
-            <div class="brand">
+            <a href="/" class="brand">
                 <svg xmlns="http://www.w3.org/2000/svg" width="95" height="49" viewBox="0 0 95 49" fill="none">
                 <g clip-path="url(#clip0_4011_2105)">
                     <path d="M42.7146 35.2474C40.9472 35.2474 39.7098 34.8962 38.7157 34.0833C38.4724 33.8859 38.4501 33.6439 38.6052 33.3808L39.2022 32.481C39.3785 32.1956 39.6217 32.1732 39.8873 32.3718C40.6382 32.8993 41.5442 33.2058 42.4279 33.2058C43.5772 33.2058 44.2176 32.723 44.2176 31.889C44.2176 31.1642 43.7311 30.813 42.1635 30.5722C39.5783 30.1775 38.6512 29.1673 38.6512 27.1691C38.6512 25.1709 40.2423 23.8094 42.6724 23.8094C43.9321 23.8094 45.1025 24.1172 45.9427 24.6658C46.2083 24.842 46.2294 25.0828 46.0755 25.3683L45.5232 26.247C45.347 26.5324 45.1261 26.5547 44.8381 26.3785C44.2858 26.0273 43.6231 25.851 42.938 25.851C41.7229 25.851 41.0602 26.3115 41.0602 27.1679C41.0602 27.848 41.5244 28.1558 43.0261 28.3754C45.6325 28.749 46.6055 29.8027 46.6055 31.8878C46.6055 33.9728 45.1037 35.2474 42.7171 35.2474H42.7146Z" fill="white"/>
@@ -33,7 +33,7 @@
                     </clipPath>
                 </defs>
                 </svg>
-            </div>
+            </a>
 			<nav class="nav">
 				<a class="nav-link active">Home</a>
 				<a class="nav-link">Product</a>
@@ -42,32 +42,63 @@
 				<a class="nav-link">Contact Us</a>
 			</nav>
 			<div class="icons">
-                <a class="icon-btn">
+                <a class="icon-btn" href="/profile-orders/orders.html">
 					<span class="material-symbols-outlined">person</span>
                 </a>
                 <a class="icon-btn" href="/profile-wishlist/wishlist.html">
                     <span class="material-symbols-outlined">favorite</span>
                 </a>
-                <a class="icon-btn">
+                <a class="icon-btn" href="#">
                     <span class="material-symbols-outlined">shopping_cart</span>
 				</a>
+				<button class="hamburger" id="navHamburger" aria-label="Toggle menu">
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
 			</div>
 	</header>
+
+	<!-- Mobile half-page menu -->
+	<div class="mobile-menu" id="mobileMenu">
+		<div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+		<div class="mobile-menu-panel">
+			<nav class="mobile-nav">
+				<a href="/" class="mobile-nav-link">Home</a>
+				<a href="/product-category/bundle-product.html" class="mobile-nav-link">Product</a>
+				<a href="#" class="mobile-nav-link">About Nomadspoon</a>
+				<a href="#" class="mobile-nav-link">Community</a>
+				<a href="#" class="mobile-nav-link">Contact Us</a>
+			</nav>
+			<div class="mobile-nav-divider"></div>
+			<nav class="mobile-nav">
+				<a href="/profile-orders/orders.html" class="mobile-nav-link">
+					<span class="material-symbols-outlined">person</span> Profile
+				</a>
+				<a href="/profile-wishlist/wishlist.html" class="mobile-nav-link">
+					<span class="material-symbols-outlined">favorite</span> Wishlist
+				</a>
+				<a href="#" class="mobile-nav-link">
+					<span class="material-symbols-outlined">shopping_cart</span> Cart
+				</a>
+			</nav>
+		</div>
+	</div>
 
 	<main class="product-body">
 		<section class="head-product">
 			<h2 class="page-title">All Products</h2>
 			<div class="filters">
-				<button class="filter active">All Products</button>
-				<button class="filter">RTE Meals</button>
-				<button class="filter">Energy Bars</button>
-				<button class="filter">Trail Mixes</button>
+				<button class="filter active" data-filter="all">All Products</button>
+				<button class="filter" data-filter="rte-meals">RTE Meals</button>
+				<button class="filter" data-filter="energy-bars">Energy Bars</button>
+				<button class="filter" data-filter="trail-mixes">Trail Mixes</button>
 			</div>
 		</section>
 
 		<section class="page-grid">
-			<ul class="product-grid">
-				<li class="card">
+			<ul class="product-grid" id="productGrid">
+				<li class="card" data-category="energy-bars">
 					<div class="card-inner">
 						<div class="card-media">
 						    <img src="/images/berry-nut-energy-bar.png" alt="Berry Nut Energy Bar">
@@ -88,14 +119,14 @@
 							<div class="price">₹70.00</div>
 
 							<div class="product-card-buttons">
-								<button class="btn add">Add to Bundle</button>
+								<button class="btn add" data-title="Berry Nut Energy Bar" data-img="/images/berry-nut-energy-bar.png" data-price="70.00" data-weight="50g">Add to Bundle</button>
 								<a class="details" href="#">View Details</a>
 							</div>
 						</div>
 					</div>
 				</li>
 
-				<li class="card">
+				<li class="card" data-category="energy-bars">
 					<div class="card-inner">
 						<div class="card-media">
 						    <img src="/images/mango-chilli-energy-bar.png" alt="Mango Chilli Energy Bar">
@@ -115,14 +146,14 @@
 							</div>
 							<div class="price">₹70.00</div>
 							<div class="product-card-buttons">
-								<button class="btn add">Add to Bundle</button>
+								<button class="btn add" data-title="Mango Chilli Energy Bar" data-img="/images/mango-chilli-energy-bar.png" data-price="70.00" data-weight="50g">Add to Bundle</button>
 								<a class="details" href="#">View Details</a>
 							</div>
 						</div>
 					</div>
 				</li>
 
-				<li class="card">
+				<li class="card" data-category="trail-mixes">
 					<div class="card-inner">
 						<div class="card-media">
 							<img src="/images/salted-cheese-trail-mix.png" alt="Salted Cheese Trail Mix">
@@ -142,14 +173,14 @@
 							</div>
 							<div class="price">₹150.00</div>
 							<div class="product-card-buttons">
-								<button class="btn add">Add to Bundle</button>
+								<button class="btn add" data-title="Salted Cheese Trail Mix" data-img="/images/salted-cheese-trail-mix.png" data-price="150.00" data-weight="75g">Add to Bundle</button>
 								<a class="details" href="#">View Details</a>
 							</div>
 						</div>
 					</div>
 				</li>
 
-				<li class="card">
+				<li class="card" data-category="trail-mixes">
 					<div class="card-inner">
 						<div class="card-media">
 							<img src="/images/salted-trail-mix.png" alt="Salted Trail Mix">
@@ -169,14 +200,14 @@
 							</div>
 							<div class="price">₹150.00</div>
 							<div class="product-card-buttons">
-								<button class="btn add">Add to Bundle</button>
+								<button class="btn add" data-title="Salted Trail Mix" data-img="/images/salted-trail-mix.png" data-price="150.00" data-weight="75g">Add to Bundle</button>
 								<a class="details" href="#">View Details</a>
 							</div>
 						</div>
 					</div>
 				</li>
 
-				<li class="card">
+				<li class="card" data-category="rte-meals">
 					<div class="card-inner">
 						<div class="card-media">
 							<img src="/images/moong-dal-khichdi-meal.png" alt="Moong Dal Khichdi Meal">
@@ -196,7 +227,7 @@
 							</div>
 							<div class="price">₹250.00</div>
 							<div class="product-card-buttons">
-								<button class="btn add">Add to Bundle</button>
+								<button class="btn add" data-title="Moong Dal Khichdi Meal" data-img="/images/moong-dal-khichdi-meal.png" data-price="250.00" data-weight="160g">Add to Bundle</button>
 								<a class="details" href="#">View Details</a>
 							</div>
 						</div>
@@ -204,7 +235,7 @@
 					</div>
 				</li>
 
-				<li class="card">
+				<li class="card" data-category="rte-meals">
 					<div class="card-inner">
 						<div class="card-media">
 							<img src="/images/poha-meal.png" alt="Poha Meal">
@@ -224,7 +255,7 @@
 							</div>
 							<div class="price">₹250.00</div>
 							<div class="product-card-buttons">
-								<button class="btn add">Add to Bundle</button>
+								<button class="btn add" data-title="Poha Meal" data-img="/images/poha-meal.png" data-price="250.00" data-weight="160g">Add to Bundle</button>
 								<a class="details" href="#">View Details</a>
 							</div>
 						</div>
@@ -232,7 +263,7 @@
 					</div>
 				</li>
 
-				<li class="card">
+				<li class="card" data-category="rte-meals">
 					<div class="card-inner">
 						<div class="card-media">
 							<img src="/images/sattu-meal.png" alt="Sattu Meal">
@@ -252,7 +283,7 @@
 							</div>
 							<div class="price">₹250.00</div>
 							<div class="product-card-buttons">
-								<button class="btn add">Add to Bundle</button>
+								<button class="btn add" data-title="Sattu Meal" data-img="/images/sattu-meal.png" data-price="250.00" data-weight="160g">Add to Bundle</button>
 								<a class="details" href="#">View Details</a>
 							</div>
 						</div>
@@ -287,41 +318,18 @@
 						<div class="bundle-thumb" id="bundleThumb"></div>
 					</div>
 					<p id="bundleText">0 / 5 Packs Added</p>
-					<!-- <button onclick="addPack()">Add Pack</button> -->
 
-					<div class="cart-items">
-						<div class="cart-item">
-							<div class="thumb">
-								<img src="/images/berry-nut-energy-bar.png" alt="Berry Nut Energy Bar">
-							</div>
-							<div class="ci-info">
-								<div class="ci-title">Berry Nut Energy Bar</div>
-								<div class="ci-meta">x3</div>
-							</div>
-							<div class="ci-price">₹214.00</div>
-						</div>
-						<div class="cart-item">
-							<div class="thumb">
-								<img src="/images/poha-meal.png" alt="RTE Meals">
-							</div>
-							<div class="ci-info">
-								<div class="ci-title">Poha Meal</div>
-								<div class="ci-meta">x3</div>
-							</div>
-							<div class="ci-price">₹214.00</div>
-						</div>
+					<div class="cart-items" id="cartItems">
+						<div class="cart-empty" id="cartEmpty">Your bundle is empty. Add products to get started.</div>
 					</div>
 
-					<div class="cart-summary">
-						<div class="savings">
-							Bundle Savings
-							<span class="muted">-10% (₹64.20)</span>
-						</div>
+					<div class="cart-summary" id="cartSummary" style="display:none;">
+						<div class="savings" id="bundleSavings"></div>
 						<div class="total-row">
 							<div class="total-label">Total</div>
 							<div class="amount">
-								<div class="discounted-amount">₹577.80</div>
-								<div class="total-amount">₹642.80</div>
+								<div class="discounted-amount" id="cartTotal">₹0</div>
+								<div class="total-amount" id="cartOriginal" style="display:none;"></div>
 							</div>
 						</div>
 						<div class="product-card-buttons">
@@ -335,183 +343,80 @@
 	</main>
 
 	<footer class="footer">
-		<div class="footer-container">
-			<!-- Column 1 -->
-			<div class="footer-col brand">
-			<div class="brand">
-					<svg xmlns="http://www.w3.org/2000/svg" width="95" height="49" viewBox="0 0 95 49" fill="none">
-					<g clip-path="url(#clip0_4011_2105)">
-						<path d="M42.7146 35.2474C40.9472 35.2474 39.7098 34.8962 38.7157 34.0833C38.4724 33.8859 38.4501 33.6439 38.6052 33.3808L39.2022 32.481C39.3785 32.1956 39.6217 32.1732 39.8873 32.3718C40.6382 32.8993 41.5442 33.2058 42.4279 33.2058C43.5772 33.2058 44.2176 32.723 44.2176 31.889C44.2176 31.1642 43.7311 30.813 42.1635 30.5722C39.5783 30.1775 38.6512 29.1673 38.6512 27.1691C38.6512 25.1709 40.2423 23.8094 42.6724 23.8094C43.9321 23.8094 45.1025 24.1172 45.9427 24.6658C46.2083 24.842 46.2294 25.0828 46.0755 25.3683L45.5232 26.247C45.347 26.5324 45.1261 26.5547 44.8381 26.3785C44.2858 26.0273 43.6231 25.851 42.938 25.851C41.7229 25.851 41.0602 26.3115 41.0602 27.1679C41.0602 27.848 41.5244 28.1558 43.0261 28.3754C45.6325 28.749 46.6055 29.8027 46.6055 31.8878C46.6055 33.9728 45.1037 35.2474 42.7171 35.2474H42.7146Z" fill="white"/>
-						<path d="M58.4429 27.9794V31.0747C58.4429 33.7754 57.0727 35.2461 54.5768 35.2461C53.605 35.2461 52.8318 34.9606 52.3018 34.3897H52.2571V37.9902C52.2571 38.3191 52.0809 38.4953 51.7495 38.4953H50.3582C50.0269 38.4953 49.8506 38.3191 49.8506 37.9902V27.9794C49.8506 25.3011 51.3524 23.8081 54.1362 23.8081C56.92 23.8081 58.4441 25.3011 58.4441 27.9794H58.4429ZM56.0351 28.178C56.0351 26.6192 55.4381 25.8733 54.135 25.8733C52.8318 25.8733 52.2571 26.6192 52.2571 28.178V30.901C52.2571 32.4164 52.8976 33.1846 54.135 33.1846C55.4381 33.1846 56.0351 32.4387 56.0351 30.901V28.178Z" fill="white"/>
-						<path d="M70.5046 27.9794V31.0748C70.5046 33.7754 68.9805 35.2461 66.219 35.2461C63.4575 35.2461 61.9111 33.7754 61.9111 31.0748V27.9794C61.9111 25.2788 63.4352 23.8081 66.219 23.8081C69.0028 23.8081 70.5046 25.2788 70.5046 27.9794ZM68.0968 28.1557C68.0968 26.6192 67.4787 25.872 66.219 25.872C64.9593 25.872 64.3189 26.6179 64.3189 28.1557V30.8787C64.3189 32.4375 64.9369 33.1834 66.219 33.1834C67.5011 33.1834 68.0968 32.4375 68.0968 30.8787V28.1557Z" fill="white"/>
-						<path d="M82.5662 27.9794V31.0748C82.5662 33.7754 81.0421 35.2461 78.2806 35.2461C75.5191 35.2461 73.9727 33.7754 73.9727 31.0748V27.9794C73.9727 25.2788 75.4968 23.8081 78.2806 23.8081C81.0645 23.8081 82.5662 25.2788 82.5662 27.9794ZM80.1584 28.1557C80.1584 26.6192 79.5404 25.872 78.2806 25.872C77.0209 25.872 76.3805 26.6179 76.3805 28.1557V30.8787C76.3805 32.4375 76.9986 33.1834 78.2806 33.1834C79.5627 33.1834 80.1584 32.4375 80.1584 30.8787V28.1557Z" fill="white"/>
-						<path d="M92.3091 28.0676C92.3091 26.5745 91.7344 25.872 90.5194 25.872C89.3043 25.872 88.7073 26.5745 88.7073 28.0676V34.4779C88.7073 34.8067 88.5311 34.983 88.1997 34.983H86.8084C86.477 34.983 86.3008 34.8067 86.3008 34.4779V27.9137C86.3008 25.2354 87.7815 23.8081 90.5206 23.8081C93.2598 23.8081 94.7181 25.2354 94.7181 27.9137V34.4779C94.7181 34.8067 94.5418 34.983 94.2104 34.983H92.8192C92.4878 34.983 92.3115 34.8067 92.3115 34.4779V28.0676H92.3091Z" fill="white"/>
-						<path d="M44.5943 12.3639C44.5943 10.8708 44.0234 10.1684 42.8158 10.1684C41.6082 10.1684 41.0149 10.8708 41.0149 12.3639V18.7742C41.0149 19.1031 40.8387 19.2793 40.5098 19.2793H39.1272C38.7983 19.2793 38.6221 19.1031 38.6221 18.7742V12.21C38.6221 9.53168 40.0928 8.10441 42.8158 8.10441C45.5388 8.10441 46.9872 9.53168 46.9872 12.21V18.7742C46.9872 19.1031 46.811 19.2793 46.4821 19.2793H45.0995C44.7706 19.2793 44.5943 19.1031 44.5943 18.7742V12.3639Z" fill="white"/>
-						<path d="M57.7239 12.2758V15.3711C57.7239 18.0717 56.2085 19.5424 53.4644 19.5424C50.7203 19.5424 49.1826 18.0717 49.1826 15.3711V12.2758C49.1826 9.57512 50.698 8.10441 53.4644 8.10441C56.2309 8.10441 57.7239 9.57512 57.7239 12.2758ZM55.3311 12.452C55.3311 10.9155 54.7167 10.1684 53.4644 10.1684C52.2121 10.1684 51.5767 10.9143 51.5767 12.452V15.175C51.5767 16.7338 52.191 17.4797 53.4644 17.4797C54.7378 17.4797 55.3311 16.7338 55.3311 15.175V12.452Z" fill="white"/>
-						<path d="M73.9036 12.21V18.7742C73.9036 19.1031 73.7273 19.2793 73.3984 19.2793H72.0158C71.6869 19.2793 71.5107 19.1031 71.5107 18.7742V12.3415C71.5107 10.8708 70.9621 10.1684 69.7979 10.1684C68.6338 10.1684 68.1075 10.8708 68.1075 12.3415V18.7742C68.1075 19.1031 67.9313 19.2793 67.6024 19.2793H66.2198C65.8909 19.2793 65.7147 19.1031 65.7147 18.7742V12.3415C65.7147 10.8708 65.1661 10.1684 63.9808 10.1684C62.8613 10.1684 62.3128 10.8708 62.3128 12.3415V18.7742C62.3128 19.1031 62.1365 19.2793 61.8076 19.2793H60.425C60.0961 19.2793 59.9199 19.1031 59.9199 18.7742V12.21C59.9199 9.55402 61.3025 8.10441 63.8493 8.10441C65.2108 8.10441 66.2421 8.54376 66.8788 9.35544H66.9223C67.559 8.54376 68.5692 8.10441 69.9295 8.10441C72.4986 8.10441 73.9036 9.55402 73.9036 12.21Z" fill="white"/>
-						<path d="M84.2661 12.452V15.3723C84.2661 18.0506 82.7507 19.5437 79.9632 19.5437C77.1756 19.5437 75.8799 18.3137 75.8799 16.0748C75.8799 13.8358 77.2625 12.7374 79.8316 12.7374H81.8733V12.6282C81.8733 10.8944 81.1931 10.1696 79.6777 10.1696C78.9752 10.1696 78.2951 10.4551 77.7453 10.8721C77.4822 11.0694 77.2402 11.0483 77.0428 10.7629L76.4496 9.84071C76.2733 9.5776 76.2957 9.33558 76.5588 9.13824C77.5467 8.43578 78.6228 8.10689 79.8962 8.10689C82.7061 8.10689 84.2649 9.5776 84.2649 12.4545L84.2661 12.452ZM81.8733 15.175V14.5159H80.1605C78.9753 14.5159 78.2728 15.0434 78.2728 16.009C78.2728 16.9746 78.8871 17.4797 79.9632 17.4797C81.28 17.4797 81.8733 16.7338 81.8733 15.175Z" fill="white"/>
-						<path d="M94.2326 3.91196C94.5615 3.91196 94.7377 4.0882 94.7377 4.41709V15.3723C94.7377 18.0506 93.2223 19.5437 90.4782 19.5437C87.7341 19.5437 86.1963 18.0506 86.1963 15.3723V12.277C86.1963 9.57636 87.5579 8.10565 90.0389 8.10565C91.0044 8.10565 91.7727 8.3911 92.3002 8.96201H92.3436V4.41709C92.3436 4.0882 92.5199 3.91196 92.8487 3.91196H94.2314H94.2326ZM92.3449 12.452C92.3449 10.9366 91.7082 10.1684 90.4782 10.1684C89.2483 10.1684 88.5905 10.9143 88.5905 12.452V15.175C88.5905 16.7338 89.2048 17.4797 90.4782 17.4797C91.7516 17.4797 92.3449 16.7338 92.3449 15.175V12.452Z" fill="white"/>
-						<path d="M35.4211 21.0901L18.076 1.56255L16.6438 0L15.2303 1.56007L0.613083 18.2939L0 18.9703L0.613083 19.5821L15.9985 34.9333L16.6414 35.575L17.2843 34.9346L29.9827 22.2815L30.6268 21.6386L29.9852 20.9933L17.3141 8.27195L16.6687 7.6241L16.0233 8.27071L6.00548 18.3249L5.3651 18.9678L6.00672 19.6107L16.0034 29.6276L16.6476 30.273L17.2917 29.6289L24.7703 22.1487L25.412 21.5058L24.7703 20.8617L17.2855 13.3493L16.6438 12.7052C16.5222 12.8318 11.3507 17.9687 11.0206 18.305L10.374 18.9492L11.0206 19.5945C11.3371 19.916 16.511 25.0653 16.6141 25.1758C17.0199 24.7774 19.7253 22.1326 20.197 21.6684L16.6265 22.6166L12.9517 18.9504L16.6389 15.2792L22.8405 21.5046L16.6488 27.6989L7.93657 18.9703C8.98154 17.9215 15.6174 11.2618 16.6687 10.2056L28.0529 21.6349L16.6414 33.0047L2.57767 18.9715L16.6376 5.70287L33.5744 21.8633L16.6302 46.2547L9.9384 42.7175L16.6302 49L35.5216 22.2555L35.9399 21.6573L35.4198 21.0901H35.4211Z" fill="white"/>
-					</g>
-					<defs>
-						<clipPath id="clip0_4011_2105">
-						<rect width="94.7375" height="49" fill="white"/>
-						</clipPath>
-					</defs>
-					</svg>
-				</div>
-			<p class="description">
-				Giving you the right nutrition for your trek with a weight you can carry easily.
-				<br>
-			</p>
-			<h4>
-				Go Light. Eat Right.
-			</h4>
-			<div class="socials">
-				<a href="#">
-					<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M15 1.66699H12.5C11.3949 1.66699 10.3351 2.10598 9.55372 2.88738C8.77232 3.66878 8.33334 4.72859 8.33334 5.83366V8.33366H5.83334V11.667H8.33334V18.3337H11.6667V11.667H14.1667L15 8.33366H11.6667V5.83366C11.6667 5.61265 11.7545 5.40068 11.9107 5.2444C12.067 5.08812 12.279 5.00033 12.5 5.00033H15V1.66699Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-					</svg>
-				</a>
-				<a href="#">
-					<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M18.3333 3.33368C18.3333 3.33368 17.75 5.08368 16.6667 6.16701C18 14.5003 8.83333 20.5837 1.66666 15.8337C3.5 15.917 5.33333 15.3337 6.66666 14.167C2.5 12.917 0.416664 8.00034 2.5 4.16701C4.33333 6.33368 7.16666 7.58368 10 7.50034C9.25 4.00034 13.3333 2.00034 15.8333 4.33368C16.75 4.33368 18.3333 3.33368 18.3333 3.33368Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-					</svg>
-				</a>
-				<a href="#">
-					<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<g clip-path="url(#clip0_4039_4429)">
-					<path d="M14.1667 1.66699H5.83334C3.53215 1.66699 1.66667 3.53247 1.66667 5.83366V14.167C1.66667 16.4682 3.53215 18.3337 5.83334 18.3337H14.1667C16.4679 18.3337 18.3333 16.4682 18.3333 14.167V5.83366C18.3333 3.53247 16.4679 1.66699 14.1667 1.66699Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-					<path d="M13.3333 9.47525C13.4362 10.1688 13.3177 10.8771 12.9948 11.4994C12.6719 12.1218 12.161 12.6264 11.5347 12.9416C10.9084 13.2569 10.1987 13.3666 9.50648 13.2552C8.81427 13.1438 8.1748 12.817 7.67903 12.3212C7.18326 11.8255 6.85644 11.186 6.74505 10.4938C6.63366 9.80154 6.74338 9.09183 7.0586 8.46556C7.37382 7.8393 7.87848 7.32837 8.50082 7.00545C9.12315 6.68254 9.83146 6.56407 10.525 6.66692C11.2324 6.77182 11.8874 7.10147 12.3931 7.60717C12.8988 8.11288 13.2284 8.76782 13.3333 9.47525Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-					<path d="M14.5833 5.41699H14.5917" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-					</g>
-					<defs>
-					<clipPath id="clip0_4039_4429">
-					<rect width="20" height="20" fill="white"/>
-					</clipPath>
-					</defs>
-					</svg>
-				</a>
-				<a href="#">
-					<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M13.3333 6.66699C14.6594 6.66699 15.9312 7.19378 16.8689 8.13146C17.8065 9.06914 18.3333 10.3409 18.3333 11.667V17.5003H15V11.667C15 11.225 14.8244 10.801 14.5118 10.4885C14.1993 10.1759 13.7754 10.0003 13.3333 10.0003C12.8913 10.0003 12.4674 10.1759 12.1548 10.4885C11.8423 10.801 11.6667 11.225 11.6667 11.667V17.5003H8.33333V11.667C8.33333 10.3409 8.86011 9.06914 9.79779 8.13146C10.7355 7.19378 12.0072 6.66699 13.3333 6.66699Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-					<path d="M5.00001 7.5H1.66667V17.5H5.00001V7.5Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-					<path d="M3.33334 5.00033C4.25381 5.00033 5.00001 4.25413 5.00001 3.33366C5.00001 2.41318 4.25381 1.66699 3.33334 1.66699C2.41286 1.66699 1.66667 2.41318 1.66667 3.33366C1.66667 4.25413 2.41286 5.00033 3.33334 5.00033Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-					</svg>
-				</a>
-			</div>
-			</div>
-
-			<!-- Column 2 -->
-			<div class="footer-col">
-			<h3>Quick Links</h3>
-			<ul>
-				<li><a href="#">Home</a></li>
-				<li><a href="#">Shop</a></li>
-				<li><a href="#">About Nomadspoon</a></li>
-				<li><a href="#">Career</a></li>
-				<li><a href="#">Contact</a></li>
-			</ul>
-			</div>
-
-			<!-- Column 3 -->
-			<div class="footer-col">
-			<h3>Support</h3>
-			<ul>
-				<li><a href="#">FAQs</a></li>
-				<li><a href="#">Business Enquires</a></li>
-				<li><a href="#">Privacy Policy</a></li>
-			</ul>
-			</div>
-
-			<!-- Column 4 -->
-			<div class="footer-col">
-			<h3>Contact Us</h3>
-			<ul class="contact">
-				<li>
-					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<g clip-path="url(#clip0_4039_4457)">
-					<path d="M8.00004 1.33301C5.42004 1.33301 3.33337 3.41967 3.33337 5.99967C3.33337 9.49967 8.00004 14.6663 8.00004 14.6663C8.00004 14.6663 12.6667 9.49967 12.6667 5.99967C12.6667 3.41967 10.58 1.33301 8.00004 1.33301ZM4.66671 5.99967C4.66671 4.15967 6.16004 2.66634 8.00004 2.66634C9.84004 2.66634 11.3334 4.15967 11.3334 5.99967C11.3334 7.91967 9.41337 10.793 8.00004 12.5863C6.61337 10.8063 4.66671 7.89967 4.66671 5.99967Z" fill="#E0E0E0"/>
-					<path d="M8.00004 7.66634C8.92052 7.66634 9.66671 6.92015 9.66671 5.99967C9.66671 5.0792 8.92052 4.33301 8.00004 4.33301C7.07957 4.33301 6.33337 5.0792 6.33337 5.99967C6.33337 6.92015 7.07957 7.66634 8.00004 7.66634Z" fill="#E0E0E0"/>
-					</g>
-					<defs>
-					<clipPath id="clip0_4039_4457">
-					<rect width="16" height="16" fill="white"/>
-					</clipPath>
-					</defs>
-					</svg>
-				Pune, India
-				</li>
-				<li>
-					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<g clip-path="url(#clip0_4039_4463)">
-					<path d="M4.36 3.33333C4.4 3.92667 4.5 4.50667 4.66 5.06L3.86 5.86C3.58667 5.06 3.41333 4.21333 3.35333 3.33333H4.36ZM10.9333 11.3467C11.5 11.5067 12.08 11.6067 12.6667 11.6467V12.64C11.7867 12.58 10.94 12.4067 10.1333 12.14L10.9333 11.3467ZM5 2H2.66667C2.3 2 2 2.3 2 2.66667C2 8.92667 7.07333 14 13.3333 14C13.7 14 14 13.7 14 13.3333V11.0067C14 10.64 13.7 10.34 13.3333 10.34C12.5067 10.34 11.7 10.2067 10.9533 9.96C10.8867 9.93333 10.8133 9.92667 10.7467 9.92667C10.5733 9.92667 10.4067 9.99333 10.2733 10.12L8.80667 11.5867C6.92 10.62 5.37333 9.08 4.41333 7.19333L5.88 5.72667C6.06667 5.54 6.12 5.28 6.04667 5.04667C5.8 4.3 5.66667 3.5 5.66667 2.66667C5.66667 2.3 5.36667 2 5 2Z" fill="#E0E0E0"/>
-					</g>
-					<defs>
-					<clipPath id="clip0_4039_4463">
-					<rect width="16" height="16" fill="white"/>
-					</clipPath>
-					</defs>
-					</svg>
-					+91 9876543210
-				</li>
-				<li>
-					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<g clip-path="url(#clip0_4039_4468)">
-					<path d="M13.3334 2.66699H2.66671C1.93337 2.66699 1.34004 3.26699 1.34004 4.00033L1.33337 12.0003C1.33337 12.7337 1.93337 13.3337 2.66671 13.3337H13.3334C14.0667 13.3337 14.6667 12.7337 14.6667 12.0003V4.00033C14.6667 3.26699 14.0667 2.66699 13.3334 2.66699ZM13.3334 12.0003H2.66671V5.33366L8.00004 8.66699L13.3334 5.33366V12.0003ZM8.00004 7.33366L2.66671 4.00033H13.3334L8.00004 7.33366Z" fill="#E0E0E0"/>
-					</g>
-					<defs>
-					<clipPath id="clip0_4039_4468">
-					<rect width="16" height="16" fill="white"/>
-					</clipPath>
-					</defs>
-					</svg>
-					hello@company.com
-				</li>
-			</ul>
-			</div>
-		</div>
-		<div class="footer-bottom">
-			© 2026 Your Company. All rights reserved.
-		</div>
-	</footer>
+        <div class="footer-container">
+            <div class="footer-col brand">
+                <div class="brand">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="95" height="49" viewBox="0 0 95 49" fill="none">
+                        <g clip-path="url(#clip0_4011_2105)">
+                            <path d="M42.7146 35.2474C40.9472 35.2474 39.7098 34.8962 38.7157 34.0833C38.4724 33.8859 38.4501 33.6439 38.6052 33.3808L39.2022 32.481C39.3785 32.1956 39.6217 32.1732 39.8873 32.3718C40.6382 32.8993 41.5442 33.2058 42.4279 33.2058C43.5772 33.2058 44.2176 32.723 44.2176 31.889C44.2176 31.1642 43.7311 30.813 42.1635 30.5722C39.5783 30.1775 38.6512 29.1673 38.6512 27.1691C38.6512 25.1709 40.2423 23.8094 42.6724 23.8094C43.9321 23.8094 45.1025 24.1172 45.9427 24.6658C46.2083 24.842 46.2294 25.0828 46.0755 25.3683L45.5232 26.247C45.347 26.5324 45.1261 26.5547 44.8381 26.3785C44.2858 26.0273 43.6231 25.851 42.938 25.851C41.7229 25.851 41.0602 26.3115 41.0602 27.1679C41.0602 27.848 41.5244 28.1558 43.0261 28.3754C45.6325 28.749 46.6055 29.8027 46.6055 31.8878C46.6055 33.9728 45.1037 35.2474 42.7171 35.2474H42.7146Z" fill="white"/>
+                            <path d="M58.4429 27.9794V31.0747C58.4429 33.7754 57.0727 35.2461 54.5768 35.2461C53.605 35.2461 52.8318 34.9606 52.3018 34.3897H52.2571V37.9902C52.2571 38.3191 52.0809 38.4953 51.7495 38.4953H50.3582C50.0269 38.4953 49.8506 38.3191 49.8506 37.9902V27.9794C49.8506 25.3011 51.3524 23.8081 54.1362 23.8081C56.92 23.8081 58.4441 25.3011 58.4441 27.9794H58.4429ZM56.0351 28.178C56.0351 26.6192 55.4381 25.8733 54.135 25.8733C52.8318 25.8733 52.2571 26.6192 52.2571 28.178V30.901C52.2571 32.4164 52.8976 33.1846 54.135 33.1846C55.4381 33.1846 56.0351 32.4387 56.0351 30.901V28.178Z" fill="white"/>
+                            <path d="M70.5046 27.9794V31.0748C70.5046 33.7754 68.9805 35.2461 66.219 35.2461C63.4575 35.2461 61.9111 33.7754 61.9111 31.0748V27.9794C61.9111 25.2788 63.4352 23.8081 66.219 23.8081C69.0028 23.8081 70.5046 25.2788 70.5046 27.9794ZM68.0968 28.1557C68.0968 26.6192 67.4787 25.872 66.219 25.872C64.9593 25.872 64.3189 26.6179 64.3189 28.1557V30.8787C64.3189 32.4375 64.9369 33.1834 66.219 33.1834C67.5011 33.1834 68.0968 32.4375 68.0968 30.8787V28.1557Z" fill="white"/>
+                            <path d="M82.5662 27.9794V31.0748C82.5662 33.7754 81.0421 35.2461 78.2806 35.2461C75.5191 35.2461 73.9727 33.7754 73.9727 31.0748V27.9794C73.9727 25.2788 75.4968 23.8081 78.2806 23.8081C81.0645 23.8081 82.5662 25.2788 82.5662 27.9794ZM80.1584 28.1557C80.1584 26.6192 79.5404 25.872 78.2806 25.872C77.0209 25.872 76.3805 26.6179 76.3805 28.1557V30.8787C76.3805 32.4375 76.9986 33.1834 78.2806 33.1834C79.5627 33.1834 80.1584 32.4375 80.1584 30.8787V28.1557Z" fill="white"/>
+                            <path d="M92.3091 28.0676C92.3091 26.5745 91.7344 25.872 90.5194 25.872C89.3043 25.872 88.7073 26.5745 88.7073 28.0676V34.4779C88.7073 34.8067 88.5311 34.983 88.1997 34.983H86.8084C86.477 34.983 86.3008 34.8067 86.3008 34.4779V27.9137C86.3008 25.2354 87.7815 23.8081 90.5206 23.8081C93.2598 23.8081 94.7181 25.2354 94.7181 27.9137V34.4779C94.7181 34.8067 94.5418 34.983 94.2104 34.983H92.8192C92.4878 34.983 92.3115 34.8067 92.3115 34.4779V28.0676H92.3091Z" fill="white"/>
+                            <path d="M44.5943 12.3639C44.5943 10.8708 44.0234 10.1684 42.8158 10.1684C41.6082 10.1684 41.0149 10.8708 41.0149 12.3639V18.7742C41.0149 19.1031 40.8387 19.2793 40.5098 19.2793H39.1272C38.7983 19.2793 38.6221 19.1031 38.6221 18.7742V12.21C38.6221 9.53168 40.0928 8.10441 42.8158 8.10441C45.5388 8.10441 46.9872 9.53168 46.9872 12.21V18.7742C46.9872 19.1031 46.811 19.2793 46.4821 19.2793H45.0995C44.7706 19.2793 44.5943 19.1031 44.5943 18.7742V12.3639Z" fill="white"/>
+                            <path d="M57.7239 12.2758V15.3711C57.7239 18.0717 56.2085 19.5424 53.4644 19.5424C50.7203 19.5424 49.1826 18.0717 49.1826 15.3711V12.2758C49.1826 9.57512 50.698 8.10441 53.4644 8.10441C56.2309 8.10441 57.7239 9.57512 57.7239 12.2758ZM55.3311 12.452C55.3311 10.9155 54.7167 10.1684 53.4644 10.1684C52.2121 10.1684 51.5767 10.9143 51.5767 12.452V15.175C51.5767 16.7338 52.191 17.4797 53.4644 17.4797C54.7378 17.4797 55.3311 16.7338 55.3311 15.175V12.452Z" fill="white"/>
+                            <path d="M73.9036 12.21V18.7742C73.9036 19.1031 73.7273 19.2793 73.3984 19.2793H72.0158C71.6869 19.2793 71.5107 19.1031 71.5107 18.7742V12.3415C71.5107 10.8708 70.9621 10.1684 69.7979 10.1684C68.6338 10.1684 68.1075 10.8708 68.1075 12.3415V18.7742C68.1075 19.1031 67.9313 19.2793 67.6024 19.2793H66.2198C65.8909 19.2793 65.7147 19.1031 65.7147 18.7742V12.3415C65.7147 10.8708 65.1661 10.1684 63.9808 10.1684C62.8613 10.1684 62.3128 10.8708 62.3128 12.3415V18.7742C62.3128 19.1031 62.1365 19.2793 61.8076 19.2793H60.425C60.0961 19.2793 59.9199 19.1031 59.9199 18.7742V12.21C59.9199 9.55402 61.3025 8.10441 63.8493 8.10441C65.2108 8.10441 66.2421 8.54376 66.8788 9.35544H66.9223C67.559 8.54376 68.5692 8.10441 69.9295 8.10441C72.4986 8.10441 73.9036 9.55402 73.9036 12.21Z" fill="white"/>
+                            <path d="M84.2661 12.452V15.3723C84.2661 18.0506 82.7507 19.5437 79.9632 19.5437C77.1756 19.5437 75.8799 18.3137 75.8799 16.0748C75.8799 13.8358 77.2625 12.7374 79.8316 12.7374H81.8733V12.6282C81.8733 10.8944 81.1931 10.1696 79.6777 10.1696C78.9752 10.1696 78.2951 10.4551 77.7453 10.8721C77.4822 11.0694 77.2402 11.0483 77.0428 10.7629L76.4496 9.84071C76.2733 9.5776 76.2957 9.33558 76.5588 9.13824C77.5467 8.43578 78.6228 8.10689 79.8962 8.10689C82.7061 8.10689 84.2649 9.5776 84.2649 12.4545L84.2661 12.452ZM81.8733 15.175V14.5159H80.1605C78.9753 14.5159 78.2728 15.0434 78.2728 16.009C78.2728 16.9746 78.8871 17.4797 79.9632 17.4797C81.28 17.4797 81.8733 16.7338 81.8733 15.175Z" fill="white"/>
+                            <path d="M94.2326 3.91196C94.5615 3.91196 94.7377 4.0882 94.7377 4.41709V15.3723C94.7377 18.0506 93.2223 19.5437 90.4782 19.5437C87.7341 19.5437 86.1963 18.0506 86.1963 15.3723V12.277C86.1963 9.57636 87.5579 8.10565 90.0389 8.10565C91.0044 8.10565 91.7727 8.3911 92.3002 8.96201H92.3436V4.41709C92.3436 4.0882 92.5199 3.91196 92.8487 3.91196H94.2314H94.2326ZM92.3449 12.452C92.3449 10.9366 91.7082 10.1684 90.4782 10.1684C89.2483 10.1684 88.5905 10.9143 88.5905 12.452V15.175C88.5905 16.7338 89.2048 17.4797 90.4782 17.4797C91.7516 17.4797 92.3449 16.7338 92.3449 15.175V12.452Z" fill="white"/>
+                            <path d="M35.4211 21.0901L18.076 1.56255L16.6438 0L15.2303 1.56007L0.613083 18.2939L0 18.9703L0.613083 19.5821L15.9985 34.9333L16.6414 35.575L17.2843 34.9346L29.9827 22.2815L30.6268 21.6386L29.9852 20.9933L17.3141 8.27195L16.6687 7.6241L16.0233 8.27071L6.00548 18.3249L5.3651 18.9678L6.00672 19.6107L16.0034 29.6276L16.6476 30.273L17.2917 29.6289L24.7703 22.1487L25.412 21.5058L24.7703 20.8617L17.2855 13.3493L16.6438 12.7052C16.5222 12.8318 11.3507 17.9687 11.0206 18.305L10.374 18.9492L11.0206 19.5945C11.3371 19.916 16.511 25.0653 16.6141 25.1758C17.0199 24.7774 19.7253 22.1326 20.197 21.6684L16.6265 22.6166L12.9517 18.9504L16.6389 15.2792L22.8405 21.5046L16.6488 27.6989L7.93657 18.9703C8.98154 17.9215 15.6174 11.2618 16.6687 10.2056L28.0529 21.6349L16.6414 33.0047L2.57767 18.9715L16.6376 5.70287L33.5744 21.8633L16.6302 46.2547L9.9384 42.7175L16.6302 49L35.5216 22.2555L35.9399 21.6573L35.4198 21.0901H35.4211Z" fill="white"/>
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_4011_2105">
+                                <rect width="94.7375" height="49" fill="white"/>
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </div>
+                <p class="description">Giving you the right nutrition for your trek with a weight you can carry easily.<br><br><b>Go Light. Eat Right.</b></p>
+                <div class="socials">
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M15 1.667H12.5C11.395 1.667 10.335 2.106 9.554 2.887C8.772 3.669 8.333 4.729 8.333 5.833V8.333H5.833V11.667H8.333V18.333H11.667V11.667H14.167L15 8.333H11.667V5.833C11.667 5.612 11.755 5.4 11.911 5.244C12.067 5.088 12.279 5 12.5 5H15V1.667Z" stroke="#E0E0E0" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M18.333 3.334C18.333 3.334 17.75 5.084 16.667 6.167C18 14.5 8.833 20.583 1.667 15.833C3.5 15.917 5.333 15.333 6.667 14.167C2.5 12.917 0.417 8 2.5 4.167C4.333 6.334 7.167 7.584 10 7.5C9.25 4 13.333 2 15.833 4.334C16.75 4.334 18.333 3.334 18.333 3.334Z" stroke="#E0E0E0" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="#">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.167 1.66699H5.83366C3.53247 1.66699 1.66699 3.53247 1.66699 5.83366V14.167C1.66699 16.4682 3.53247 18.3337 5.83366 18.3337H14.167C16.4682 18.3337 18.3337 16.4682 18.3337 14.167V5.83366C18.3337 3.53247 16.4682 1.66699 14.167 1.66699Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M13.3337 9.47525C13.4366 10.1688 13.3181 10.8771 12.9952 11.4994C12.6723 12.1218 12.1614 12.6264 11.5351 12.9416C10.9088 13.2569 10.1991 13.3666 9.5069 13.2552C8.81468 13.1438 8.17521 12.817 7.67944 12.3212C7.18367 11.8255 6.85685 11.186 6.74546 10.4938C6.63408 9.80154 6.74379 9.09183 7.05901 8.46556C7.37423 7.8393 7.8789 7.32837 8.50123 7.00545C9.12356 6.68254 9.83187 6.56407 10.5254 6.66692C11.2328 6.77182 11.8878 7.10147 12.3935 7.60717C12.8992 8.11288 13.2288 8.76782 13.3337 9.47525Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14.583 5.41699H14.5913" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.333 6.66699C14.6591 6.66699 15.9309 7.19378 16.8685 8.13146C17.8062 9.06914 18.333 10.3409 18.333 11.667V17.5003H14.9997V11.667C14.9997 11.225 14.8241 10.801 14.5115 10.4885C14.199 10.1759 13.775 10.0003 13.333 10.0003C12.891 10.0003 12.4671 10.1759 12.1545 10.4885C11.8419 10.801 11.6663 11.225 11.6663 11.667V17.5003H8.33301V11.667C8.33301 10.3409 8.85979 9.06914 9.79747 8.13146C10.7352 7.19378 12.0069 6.66699 13.333 6.66699Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.00033 7.5H1.66699V17.5H5.00033V7.5Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.33366 5.00033C4.25413 5.00033 5.00033 4.25413 5.00033 3.33366C5.00033 2.41318 4.25413 1.66699 3.33366 1.66699C2.41318 1.66699 1.66699 2.41318 1.66699 3.33366C1.66699 4.25413 2.41318 5.00033 3.33366 5.00033Z" stroke="#E0E0E0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/product-category/bundle-product.html">Shop</a></li>
+                    <li><a href="#">About Nomadspoon</a></li>
+                    <li><a href="#">Career</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Business Enquires</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul class="contact">
+                    <li><span class="material-symbols-outlined footer-icon">location_on</span> Pune, India</li>
+                    <li><span class="material-symbols-outlined footer-icon">phone</span> +91 9658233625</li>
+                    <li><span class="material-symbols-outlined footer-icon">mail</span> hello@company.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Your Company. All rights reserved.</div>
+    </footer>
 
 </body>
-
-<script>
-document.querySelectorAll('.wish').forEach(button => {
-    button.addEventListener('click', function() {
-        this.classList.toggle('active');
-
-        const icon = this.querySelector('.material-icons');
-        icon.textContent = this.classList.contains('active') 
-            ? 'favorite' 
-            : 'favorite_border';
-    });
-});
-
-let currentPacks = 0;
-const maxPacks = 5;
-
-function updateProgress() {
-  const percent = (currentPacks / maxPacks) * 100;
-
-  if (currentPacks >= 3) {
-	document.querySelector(".bundle-thumb").style.background = "white";
-}
-
-  document.getElementById("bundleFill").style.width = percent + "%";
-  document.getElementById("bundleThumb").style.left = percent + "%";
-  document.getElementById("bundleText").innerText =
-    `${currentPacks} / ${maxPacks} Packs Added`;
-}
-
-function addPack() {
-  if (currentPacks < maxPacks) {
-    currentPacks++;
-    updateProgress();
-  }
-}
-</script>
-
+<script src="/product-category/bundle-product.js"></script>
 </html>
