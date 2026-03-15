@@ -1,26 +1,13 @@
 /**
- * Profile edit modal - avatar, name, date of birth
+ * Profile edit modal — avatar, name, date of birth
  * Shared across profile-orders, profile-wishlist, profile-refer
+ * Persists via PHP API (/api/profile.php) with localStorage fallback.
  */
 (function () {
   const STORAGE_KEY = 'nomadspoon_profile';
+  const API_URL = '/api/profile.php';
 
-  function getStoredProfile() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function saveProfile(data) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch (e) {
-      console.warn('Could not save profile:', e);
-    }
-  }
+  // ── helpers ──────────────────────────────────────────────────────────────
 
   function formatDobForDisplay(iso) {
     if (!iso) return '';
@@ -28,67 +15,104 @@
     return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
-  function syncFromStorage() {
-    const profile = getStoredProfile();
-    const nameEl = document.getElementById('accountName');
-    const dobEl = document.getElementById('accountDob');
+  function applyProfileToDOM(profile) {
+    if (!profile) return;
+    const nameEl   = document.getElementById('accountName');
+    const dobEl    = document.getElementById('accountDob');
     const avatarEl = document.getElementById('accountAvatar');
 
     if (!nameEl) return;
 
-    if (profile) {
-      if (profile.name) nameEl.textContent = profile.name;
+    if (profile.name) nameEl.textContent = profile.name;
+
+    if (dobEl) {
       if (profile.dob) {
-        if (dobEl) {
-          dobEl.textContent = 'DOB: ' + formatDobForDisplay(profile.dob);
-          dobEl.style.display = '';
-        }
+        dobEl.textContent = 'DOB: ' + formatDobForDisplay(profile.dob);
+        dobEl.style.display = '';
+      } else {
+        dobEl.style.display = 'none';
       }
-      if (profile.avatarUrl && avatarEl) {
-        avatarEl.innerHTML = '';
-        const img = document.createElement('img');
-        img.src = profile.avatarUrl;
-        img.alt = 'Profile';
-        avatarEl.appendChild(img);
-      }
+    }
+
+    if (avatarEl && profile.avatar_url) {
+      avatarEl.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = profile.avatar_url;
+      img.alt = 'Profile';
+      avatarEl.appendChild(img);
     }
   }
 
+  // ── API helpers ───────────────────────────────────────────────────────────
+
+  async function fetchProfile() {
+    try {
+      const res = await fetch(API_URL);
+      if (!res.ok) throw new Error('fetch failed');
+      return await res.json();
+    } catch {
+      // Fallback: localStorage
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+  }
+
+  async function persistProfile(data) {
+    // Always cache locally for instant reads
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
+
+    try {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name:       data.name,
+          dob:        data.dob ?? null,
+          avatar_url: data.avatarUrl ?? null,
+        }),
+      });
+    } catch { /* silently fail — data already in localStorage */ }
+  }
+
+  // ── init ──────────────────────────────────────────────────────────────────
+
   function initProfileEdit() {
-    const modal = document.getElementById('profileModal');
-    const editBtn = document.getElementById('editProfileBtn');
-    const backdrop = document.getElementById('modalBackdrop');
-    const closeBtn = document.getElementById('modalClose');
-    const cancelBtn = document.getElementById('modalCancel');
-    const form = document.getElementById('profileForm');
-    const nameInput = document.getElementById('profileName');
-    const dobInput = document.getElementById('profileDob');
-    const avatarInput = document.getElementById('avatarInput');
+    const modal        = document.getElementById('profileModal');
+    const editBtn      = document.getElementById('editProfileBtn');
+    const backdrop     = document.getElementById('modalBackdrop');
+    const closeBtn     = document.getElementById('modalClose');
+    const cancelBtn    = document.getElementById('modalCancel');
+    const form         = document.getElementById('profileForm');
+    const nameInput    = document.getElementById('profileName');
+    const dobInput     = document.getElementById('profileDob');
+    const avatarInput  = document.getElementById('avatarInput');
     const avatarPreview = document.getElementById('avatarPreview');
 
     if (!modal || !editBtn || !form) return;
 
-    syncFromStorage();
+    // Load profile on mount
+    fetchProfile().then(applyProfileToDOM);
 
-    function openModal() {
-      const profile = getStoredProfile();
-      if (profile) {
-        nameInput.value = profile.name || 'Janvi Guliyan';
-        dobInput.value = profile.dob || '';
-        if (profile.avatarUrl) {
-          avatarPreview.innerHTML = '';
-          const img = document.createElement('img');
-          img.src = profile.avatarUrl;
-          img.alt = 'Preview';
-          avatarPreview.appendChild(img);
-        } else {
-          avatarPreview.innerHTML = '<span class="material-symbols-outlined">person</span>';
-        }
+    // ── modal open/close ────────────────────────────────────────────────────
+
+    async function openModal() {
+      const profile = await fetchProfile();
+      nameInput.value = profile?.name || 'Janvi Guliyan';
+      dobInput.value  = profile?.dob  || '';
+
+      const avatarUrl = profile?.avatar_url || profile?.avatarUrl;
+      if (avatarUrl) {
+        avatarPreview.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = avatarUrl;
+        img.alt = 'Preview';
+        avatarPreview.appendChild(img);
       } else {
-        nameInput.value = document.getElementById('accountName')?.textContent || 'Janvi Guliyan';
-        dobInput.value = '';
         avatarPreview.innerHTML = '<span class="material-symbols-outlined">person</span>';
       }
+
       modal.classList.add('is-open');
       document.body.style.overflow = 'hidden';
     }
@@ -102,6 +126,9 @@
     closeBtn?.addEventListener('click', closeModal);
     cancelBtn?.addEventListener('click', closeModal);
     backdrop?.addEventListener('click', closeModal);
+    modal?.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ── avatar file preview ─────────────────────────────────────────────────
 
     avatarInput?.addEventListener('change', function () {
       const file = this.files?.[0];
@@ -117,32 +144,37 @@
       reader.readAsDataURL(file);
     });
 
-    form.addEventListener('submit', function (e) {
+    // ── form submit ─────────────────────────────────────────────────────────
+
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
 
-      const name = nameInput.value.trim();
-      const dob = dobInput.value || null;
+      const name = nameInput.value.trim() || 'Janvi Guliyan';
+      const dob  = dobInput.value || null;
 
+      // Determine avatar URL from preview
       let avatarUrl = null;
       const previewImg = avatarPreview.querySelector('img');
-      if (previewImg && previewImg.src && previewImg.src.startsWith('data:')) {
+      if (previewImg?.src?.startsWith('data:')) {
         avatarUrl = previewImg.src;
       } else {
-        const stored = getStoredProfile();
-        if (stored?.avatarUrl) avatarUrl = stored.avatarUrl;
+        // Keep existing
+        const stored = await fetchProfile();
+        avatarUrl = stored?.avatar_url || stored?.avatarUrl || null;
       }
 
-      const data = { name: name || 'Janvi Guliyan', dob, avatarUrl };
-      saveProfile(data);
+      const data = { name, dob, avatarUrl };
+      await persistProfile(data);
 
-      const nameEl = document.getElementById('accountName');
-      const dobEl = document.getElementById('accountDob');
+      // Update DOM immediately
+      const nameEl   = document.getElementById('accountName');
+      const dobEl    = document.getElementById('accountDob');
       const avatarEl = document.getElementById('accountAvatar');
 
-      if (nameEl) nameEl.textContent = data.name;
+      if (nameEl) nameEl.textContent = name;
       if (dobEl) {
-        if (data.dob) {
-          dobEl.textContent = 'DOB: ' + formatDobForDisplay(data.dob);
+        if (dob) {
+          dobEl.textContent = 'DOB: ' + formatDobForDisplay(dob);
           dobEl.style.display = '';
         } else {
           dobEl.style.display = 'none';
@@ -150,9 +182,9 @@
       }
       if (avatarEl) {
         avatarEl.innerHTML = '';
-        if (data.avatarUrl) {
+        if (avatarUrl) {
           const img = document.createElement('img');
-          img.src = data.avatarUrl;
+          img.src = avatarUrl;
           img.alt = 'Profile';
           avatarEl.appendChild(img);
         } else {
@@ -165,10 +197,6 @@
 
       avatarInput.value = '';
       closeModal();
-    });
-
-    modal?.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeModal();
     });
   }
 
