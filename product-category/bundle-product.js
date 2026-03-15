@@ -1,10 +1,12 @@
 /**
- * Bundle Product page - filters, add to bundle, wish toggle, hamburger
+ * Bundle Product page — filters, add to bundle, wish toggle, hamburger
+ * Wishlist persisted via PHP API (/api/wishlist.php).
  */
 const maxPacks = 5;
 let bundleItems = [];
 
-// === FILTERS ===
+// ── FILTERS ──────────────────────────────────────────────────────────────────
+
 function initFilters() {
   const filterBtns = document.querySelectorAll('.filter');
   const cards = document.querySelectorAll('.product-grid .card');
@@ -14,35 +16,33 @@ function initFilters() {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const filter = btn.dataset.filter;
-
       cards.forEach(card => {
-        const category = card.dataset.category;
-        const show = filter === 'all' || category === filter;
+        const show = filter === 'all' || card.dataset.category === filter;
         card.style.display = show ? '' : 'none';
       });
     });
   });
 }
 
-// === BUNDLE CART ===
+// ── BUNDLE CART ───────────────────────────────────────────────────────────────
+
 function renderCart() {
-  const cartItemsEl = document.getElementById('cartItems');
-  const cartEmptyEl = document.getElementById('cartEmpty');
+  const cartItemsEl   = document.getElementById('cartItems');
+  const cartEmptyEl   = document.getElementById('cartEmpty');
   const cartSummaryEl = document.getElementById('cartSummary');
-  const bundleFill = document.getElementById('bundleFill');
-  const bundleThumb = document.getElementById('bundleThumb');
-  const bundleText = document.getElementById('bundleText');
-  const cartTotal = document.getElementById('cartTotal');
-  const cartOriginal = document.getElementById('cartOriginal');
+  const bundleFill    = document.getElementById('bundleFill');
+  const bundleThumb   = document.getElementById('bundleThumb');
+  const bundleText    = document.getElementById('bundleText');
+  const cartTotal     = document.getElementById('cartTotal');
+  const cartOriginal  = document.getElementById('cartOriginal');
   const bundleSavings = document.getElementById('bundleSavings');
 
   if (!cartItemsEl) return;
 
   const count = bundleItems.length;
-
-  // Progress bar
   const percent = (count / maxPacks) * 100;
-  if (bundleFill) bundleFill.style.width = percent + '%';
+
+  if (bundleFill)  bundleFill.style.width = percent + '%';
   if (bundleThumb) bundleThumb.style.left = percent + '%';
   if (count >= 3 && document.querySelector('.bundle-thumb')) {
     document.querySelector('.bundle-thumb').style.background = 'white';
@@ -57,8 +57,6 @@ function renderCart() {
   }
 
   cartEmptyEl.style.display = 'none';
-
-  // Remove old cart items (keep cart-empty for structure, but we'll replace contents)
   cartItemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
 
   let subtotal = 0;
@@ -69,16 +67,12 @@ function renderCart() {
   });
 
   bundleItems.forEach((item, i) => {
+    if (bundleItems.findIndex(p => p.title === item.title) !== i) return;
     const qty = itemCounts[item.title];
-    const isFirstOfKind = bundleItems.findIndex(p => p.title === item.title) === i;
-    if (!isFirstOfKind) return;
-
     const div = document.createElement('div');
     div.className = 'cart-item';
     div.innerHTML = `
-      <div class="thumb">
-        <img src="${item.img}" alt="${item.title}">
-      </div>
+      <div class="thumb"><img src="${item.img}" alt="${item.title}"></div>
       <div class="ci-info">
         <div class="ci-title">${item.title}</div>
         <div class="ci-meta">x${qty}</div>
@@ -96,12 +90,8 @@ function renderCart() {
 
   if (cartTotal) cartTotal.textContent = `₹${total.toFixed(2)}`;
   if (cartOriginal) {
-    if (discount > 0) {
-      cartOriginal.textContent = `₹${subtotal.toFixed(2)}`;
-      cartOriginal.style.display = '';
-    } else {
-      cartOriginal.style.display = 'none';
-    }
+    cartOriginal.textContent = `₹${subtotal.toFixed(2)}`;
+    cartOriginal.style.display = discount > 0 ? '' : 'none';
   }
   if (bundleSavings) {
     if (discount > 0) {
@@ -115,14 +105,8 @@ function renderCart() {
 
 function addToBundle(btn) {
   if (bundleItems.length >= maxPacks) return;
-
-  const title = btn.dataset.title;
-  const img = btn.dataset.img;
-  const price = btn.dataset.price;
-  const weight = btn.dataset.weight;
-
+  const { title, img, price, weight } = btn.dataset;
   if (!title || !price) return;
-
   bundleItems.push({ title, img, price, weight });
   renderCart();
 }
@@ -138,28 +122,75 @@ function initBundleCart() {
   document.querySelectorAll('.btn.add').forEach(btn => {
     btn.addEventListener('click', () => addToBundle(btn));
   });
-
   document.querySelector('.clear')?.addEventListener('click', clearBundle);
-
   renderCart();
 }
 
-// === WISH TOGGLE ===
-document.querySelectorAll('.wish').forEach(button => {
-  button.addEventListener('click', function () {
-    this.classList.toggle('active');
-    const icon = this.querySelector('.material-icons');
-    if (icon) {
-      icon.textContent = this.classList.contains('active') ? 'favorite' : 'favorite_border';
-    }
-  });
-});
+// ── WISHLIST ──────────────────────────────────────────────────────────────────
 
-// === MOBILE HALF-PAGE MENU ===
+const WISHLIST_API = '/api/wishlist.php';
+
+async function fetchWishlist() {
+  try {
+    const res = await fetch(WISHLIST_API);
+    return await res.json();
+  } catch { return []; }
+}
+
+async function syncWishlistButtons() {
+  const items = await fetchWishlist();
+  const saved = new Set(items.map(i => i.product_id));
+
+  document.querySelectorAll('.wish').forEach(btn => {
+    const productId = btn.dataset.productId;
+    if (!productId) return;
+    const isActive = saved.has(productId);
+    btn.classList.toggle('active', isActive);
+    const icon = btn.querySelector('.material-icons');
+    if (icon) icon.textContent = isActive ? 'favorite' : 'favorite_border';
+  });
+}
+
+function initWishToggles() {
+  document.querySelectorAll('.wish').forEach(button => {
+    button.addEventListener('click', async function () {
+      const productId = this.dataset.productId;
+      if (!productId) return;
+
+      const willAdd = !this.classList.contains('active');
+      this.classList.toggle('active', willAdd);
+      const icon = this.querySelector('.material-icons');
+      if (icon) icon.textContent = willAdd ? 'favorite' : 'favorite_border';
+
+      if (willAdd) {
+        const card = this.closest('[data-category]');
+        await fetch(WISHLIST_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product_id: productId,
+            title:      this.dataset.title    || productId,
+            price:      this.dataset.price    || '',
+            weight:     this.dataset.weight   || '',
+            img:        this.dataset.img      || '',
+            category:   card?.dataset.category || '',
+          }),
+        });
+      } else {
+        await fetch(`${WISHLIST_API}?product_id=${encodeURIComponent(productId)}`, {
+          method: 'DELETE',
+        });
+      }
+    });
+  });
+}
+
+// ── MOBILE HALF-PAGE MENU ─────────────────────────────────────────────────────
+
 function initMobileMenu() {
   const hamburger = document.getElementById('navHamburger');
-  const menu = document.getElementById('mobileMenu');
-  const backdrop = document.getElementById('mobileMenuBackdrop');
+  const menu      = document.getElementById('mobileMenu');
+  const backdrop  = document.getElementById('mobileMenuBackdrop');
 
   if (!hamburger || !menu) return;
 
@@ -176,13 +207,15 @@ function initMobileMenu() {
   });
 
   backdrop?.addEventListener('click', closeMenu);
-  menu.querySelectorAll('.mobile-nav-link').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
+  menu.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', closeMenu));
 }
+
+// ── BOOT ──────────────────────────────────────────────────────────────────────
 
 document.addEventListener('DOMContentLoaded', () => {
   initFilters();
   initBundleCart();
+  initWishToggles();
+  syncWishlistButtons();
   initMobileMenu();
 });
